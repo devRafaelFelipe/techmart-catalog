@@ -58,3 +58,11 @@
   color: var(--muted);
   white-space: nowrap;
 }
+
+@media (max-width: 600px) {
+  .field:first-child,
+  .field:last-child {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
