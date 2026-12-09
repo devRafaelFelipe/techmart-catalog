@@ -1,8 +1,34 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   globals.css — Estilos base da aplicação TechMart
-   TODO: Personalize à vontade. Use este arquivo, CSS Modules nos componentes,
-   Tailwind, Styled Components — o que preferir.
+   globals.css — reset, variáveis de cor e estilos de header/footer.
+   As cores ficam em variáveis para manter os CSS Modules consistentes.
 ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --brand: #1e3a5f;
+  --brand-hover: #2a4d7a;
+  --brand-soft: #a8c8e8;
+  --brand-tint: #e6eef7;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --text: #1f2d3d;
+  --text-soft: #3d4f63;
+  --muted: #5b6b7d;
+  --border: #e2e7ee;
+  --border-strong: #c9d2de;
+  --row: #f7f9fc;
+  --star: #e0a100;
+  --focus: #3b82f6;
+  --ok: #1d6b3a;
+  --ok-bg: #dcf3e4;
+  --warn: #8a5300;
+  --warn-bg: #fdeccb;
+  --danger: #a52a2a;
+  --danger-bg: #fbe0e0;
+  --danger-bg-soft: #fff7f7;
+  --danger-border: #f2c4c4;
+  --skeleton: #e8edf3;
+  --skeleton-shine: #f4f7fa;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -12,8 +38,8 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f5f6fa;
-  color: #2c3e50;
+  background-color: var(--bg);
+  color: var(--text);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -26,13 +52,13 @@ a {
 
 /* ── Header ─────────────────────────────────────────────────────────────── */
 .site-header {
-  background-color: #1e3a5f;
+  background-color: var(--brand);
   color: #ffffff;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   height: 60px;
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .header-inner {
@@ -52,13 +78,19 @@ a {
 }
 
 .site-header nav a {
-  color: #a8c8e8;
+  color: var(--brand-soft);
   font-size: 0.95rem;
   transition: color 0.2s;
 }
 
 .site-header nav a:hover {
   color: #ffffff;
+}
+
+.site-header a:focus-visible {
+  outline: 3px solid var(--brand-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ── Main ────────────────────────────────────────────────────────────────── */
@@ -72,9 +104,19 @@ a {
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .site-footer {
-  background-color: #1e3a5f;
-  color: #7fa8c8;
+  background-color: var(--brand);
+  color: var(--brand-soft);
   text-align: center;
   padding: 1rem;
   font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 0 1rem;
+  }
+
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
 }

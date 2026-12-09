@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -14,27 +15,21 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
-        {/* ── HEADER ─────────────────────────────────────────────────────
-            TODO (opcional): Você pode personalizar o header como quiser.
-            Por enquanto ele exibe apenas o nome da aplicação.
-        ──────────────────────────────────────────────────────────────── */}
         <header className="site-header">
           <div className="header-inner">
-            <span className="header-logo">TechMart</span>
-            <nav>
-              <a href="/">Catálogo</a>
+            <Link href="/" className="header-logo">
+              TechMart
+            </Link>
+            <nav aria-label="Principal">
+              <Link href="/">Catálogo</Link>
             </nav>
           </div>
         </header>
 
-        {/* ── MAIN CONTENT ──────────────────────────────────────────────── */}
-        <main className="main-content">
-          {children}
-        </main>
+        <main className="main-content">{children}</main>
 
-        {/* ── FOOTER ───────────────────────────────────────────────────── */}
         <footer className="site-footer">
-          <p>TechMart © 2024 — Avaliação Técnica</p>
+          <p>TechMart © 2026 — Avaliação Técnica</p>
         </footer>
       </body>
     </html>
