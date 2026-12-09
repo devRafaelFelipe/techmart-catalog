@@ -1,24 +1,60 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   app/page.module.css — Estilos da página de Listagem de Produtos
-   TODO: Implemente os estilos da sua listagem aqui.
-───────────────────────────────────────────────────────────────────────────── */
-
 .container {
-  /* TODO: layout do container principal */
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  margin-bottom: 1.5rem;
 }
 
 .title {
-  /* TODO: estilo do título da página */
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  color: var(--muted);
 }
 
 .grid {
-  /* TODO: grid ou layout dos cards de produto */
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
 }
 
-.loading {
-  /* TODO: estilo do loading state */
+.grid > li {
+  display: flex;
 }
 
-.error {
-  /* TODO: estilo da mensagem de erro */
+.grid > li > * {
+  flex: 1;
+}
+
+.clearButton {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  border-color: var(--brand);
+}
+
+.clearButton:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.5rem;
+  }
 }

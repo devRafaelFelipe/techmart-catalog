@@ -1,33 +1,46 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// app/products/[id]/page.tsx — Página de Detalhe do Produto
-//
-// TAREFA:
-//   1. Ler o parâmetro `id` da URL via props.params.id
-//   2. Buscar o produto na API: GET /api/products/:id
-//   3. Exibir um loading state enquanto aguarda a resposta
-//   4. Tratar o caso em que o produto não é encontrado (id inválido)
-//   5. Renderizar o detalhe usando o componente <ProductDetail />
-//   6. Adicionar um link para voltar à listagem
-//
-// DICA: params.id é uma string — converta para número se necessário.
-//
-// ESTILOS: use styles.* importado de ./page.module.css
-// ─────────────────────────────────────────────────────────────────────────────
+'use client';
 
+// Página de detalhe do produto.
+// Lê o id da URL, busca GET /api/products/:id, mostra skeleton enquanto carrega
+// e diferencia "produto não encontrado" (404) de falha do servidor/rede.
+
+import Link from 'next/link';
+import ProductDetail from '@/components/ProductDetail/ProductDetail';
+import { ProductDetailSkeleton } from '@/components/Skeleton/Skeleton';
+import StatusMessage from '@/components/StatusMessage/StatusMessage';
+import { useProduct } from '@/hooks/useProducts';
 import styles from './page.module.css';
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  // TODO: use params.id para buscar o produto correto
+  const { data: product, loading, error, retry } = useProduct(params.id);
+
+  // 400/404 são definitivos: tentar de novo não resolve, então não há botão.
+  const notFound = error && (error.status === 404 || error.status === 400);
 
   return (
     <div className={styles.container}>
-      <a href="/" className={styles.backLink}>← Voltar ao catálogo</a>
+      <Link href="/" className={styles.backLink}>
+        ← Voltar ao catálogo
+      </Link>
 
-      {/* TODO: adicione loading state aqui */}
+      {loading && <ProductDetailSkeleton />}
 
-      {/* TODO: adicione tratamento de erro / produto não encontrado aqui */}
+      {!loading && error && (
+        <StatusMessage
+          variant="error"
+          title={notFound ? 'Produto não encontrado' : 'Não foi possível carregar o produto'}
+          message={error.message}
+          onRetry={notFound ? undefined : retry}
+        >
+          {notFound && (
+            <Link href="/" className={styles.homeButton}>
+              Ver todos os produtos
+            </Link>
+          )}
+        </StatusMessage>
+      )}
 
-      {/* TODO: renderize o detalhe do produto aqui usando <ProductDetail /> */}
+      {!loading && !error && product && <ProductDetail product={product} />}
     </div>
   );
 }

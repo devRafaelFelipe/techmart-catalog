@@ -1,20 +1,35 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   app/products/[id]/page.module.css — Estilos da página de Detalhe do Produto
-   TODO: Implemente os estilos do detalhe aqui.
-───────────────────────────────────────────────────────────────────────────── */
-
 .container {
-  /* TODO: layout do container principal */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .backLink {
-  /* TODO: estilo do link de voltar */
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--brand);
+  padding: 0.35rem 0;
 }
 
-.loading {
-  /* TODO: estilo do loading state */
+.backLink:hover {
+  text-decoration: underline;
 }
 
-.error {
-  /* TODO: estilo da mensagem de erro / não encontrado */
+.backLink:focus-visible,
+.homeButton:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.homeButton {
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.homeButton:hover {
+  background: var(--brand-hover);
 }
