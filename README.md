@@ -1,111 +1,138 @@
 # TechMart Catalog — Avaliação Técnica
 
-> Aplicação de catálogo de produtos desenvolvida como parte do processo seletivo para Analista de Sistemas.
+> Catálogo de produtos em Next.js 14 (App Router) com API REST própria, desenvolvido para o processo seletivo de Analista de Sistemas Pleno.
 
-🔗 **Deploy:** _adicione aqui o link da Vercel após o deploy_  
+🔗 **Deploy:** _adicione aqui o link da Vercel_
 📁 **Repositório:** _adicione aqui o link do GitHub_
 
 ---
 
-## Sobre o Projeto
+## O que a aplicação faz
 
-Breve descrição do que você construiu e as decisões técnicas que tomou.
+- **Listagem** (`/`) com todos os produtos em cards: imagem, marca, categoria, preço em reais, avaliação e situação do estoque.
+- **Detalhe** (`/products/:id`) com descrição, estoque, avaliação e especificações técnicas.
+- **API própria** com Route Handlers do Next.js:
 
-_Exemplo: "Optei por usar Client Components com useState + useEffect para o fetch de dados porque..."_
+| Método | URL | Resposta |
+|---|---|---|
+| GET | `/api/products` | `200 { products: [...] }` |
+| GET | `/api/products/:id` | `200 { product }` · `404 { error }` se não existir · `400 { error }` se o id for inválido |
+
+- **Loading:** skeleton com o mesmo formato dos cards e do detalhe, para a tela não "pular" quando os dados chegam.
+- **Erros:** mensagem amigável para cada caso (servidor fora, sem conexão, produto inexistente), com botão **Tentar novamente** quando faz sentido.
+- **Busca e filtro em tempo real** por nome, marca ou categoria, sem diferenciar maiúsculas nem acentos.
+- **Responsivo:** grade que se adapta do celular ao desktop.
+
+### Como testar os estados de erro
+
+| O que ver | URL |
+|---|---|
+| Falha da API (500) na listagem | `/?simulateError=true` |
+| Produto inexistente (404) | `/products/999` |
+| Id inválido (400) | `/products/abc` |
+
+O parâmetro `simulateError` existe só para demonstração: a API responde 500 de propósito para mostrar o tratamento de erro.
 
 ---
 
-## Tecnologias Utilizadas
+## Tecnologias
 
-- [Next.js 14](https://nextjs.org/) — App Router
+- [Next.js 14](https://nextjs.org/) (App Router), atualizado para 14.2.35 com correções de segurança
 - React 18 + TypeScript
-- CSS Modules (co-locados com cada componente/página)
-- _Adicione aqui outras libs que usou_
+- CSS Modules co-locados por componente
+- `next/image` para as imagens (otimização e lazy loading)
+- Jest + React Testing Library
 
 ---
 
-## Pré-requisitos
+## Rodando localmente
 
-- Node.js 18.17 ou superior
-- npm 9+
-
----
-
-## Rodando Localmente
+Pré-requisitos: Node.js 18.17+ e npm 9+.
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/seu-usuario/techmart-catalog.git
+git clone https://github.com/devRafaelFelipe/techmart-catalog.git
 cd techmart-catalog
-
-# 2. Instale as dependências
 npm install
-
-# 3. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no navegador.
+Abra [http://localhost:3000](http://localhost:3000).
 
-### Endpoints disponíveis localmente
-
-| Método | URL                   | Descrição                      |
-|--------|-----------------------|--------------------------------|
-| GET    | `/api/products`       | Lista todos os produtos        |
-| GET    | `/api/products/:id`   | Retorna um produto pelo ID     |
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build && npm run start` | Build de produção (o mesmo que a Vercel roda) |
+| `npm test` | Testes (Jest + React Testing Library) |
+| `npm run lint` | ESLint |
 
 ---
 
 ## Deploy na Vercel
 
-```bash
-# Teste o build antes de fazer deploy
-npm run build
-npm run start
-```
+1. Suba o código para um repositório público no GitHub.
+2. Em [vercel.com](https://vercel.com), clique em **Add New → Project** e importe o repositório.
+3. Mantenha as configurações padrão (a Vercel detecta o Next.js) e clique em **Deploy**.
 
-Para fazer o deploy:
-1. Suba o código no GitHub
-2. Importe o repositório em [vercel.com](https://vercel.com)
-3. Clique em **Deploy** — a Vercel detecta Next.js automaticamente
+Não há variáveis de ambiente. O `products.json` é importado com `import`, não com `fs`, então funciona no ambiente serverless da Vercel. As imagens vêm do `picsum.photos`, liberado em `images.remotePatterns` no `next.config.mjs`.
 
 ---
 
-## Estrutura do Projeto
+## Estrutura
 
 ```
-techmart-catalog/
-├── app/
-│   ├── layout.tsx                    # Layout raiz (header + footer)
-│   ├── page.tsx                      # Listagem de produtos
-│   ├── page.module.css               # Estilos da listagem
-│   ├── globals.css                   # Estilos globais (reset, header, footer)
-│   ├── products/
-│   │   └── [id]/
-│   │       ├── page.tsx              # Detalhe do produto
-│   │       └── page.module.css       # Estilos do detalhe
-│   └── api/
-│       └── products/
-│           ├── route.js              # GET /api/products
-│           └── [id]/
-│               └── route.js          # GET /api/products/:id
-├── components/
-│   ├── ProductCard.tsx               # Card para a listagem
-│   ├── ProductCard.module.css        # Estilos do card
-│   ├── ProductDetail.tsx             # Detalhe completo do produto
-│   └── ProductDetail.module.css      # Estilos do detalhe
-├── data/
-│   └── products.json                 # Dados mock fornecidos
-├── tsconfig.json
-└── README.md
+app/
+  layout.tsx                 Layout raiz (header, footer)
+  page.tsx                   Listagem: busca, filtros, loading, erro
+  products/[id]/page.tsx     Detalhe: loading, 404, erro com retry
+  api/products/route.js      GET /api/products
+  api/products/[id]/route.js GET /api/products/:id
+components/
+  ProductCard/               Card da listagem
+  ProductDetail/             Detalhe completo e especificações
+  ProductFilters/            Busca e filtro por categoria
+  Skeleton/                  Placeholders de carregamento
+  StatusMessage/             Mensagens de erro e de lista vazia
+hooks/
+  useFetch.ts                Loading, erro, retry e cancelamento de requisições
+  useProducts.ts             useProducts() e useProduct(id)
+lib/
+  api.ts                     Cliente da API: fetch, timeout e mensagens amigáveis
+  filterProducts.ts          Regra de busca (função pura, testada)
+  format.ts                  Preço em R$, avaliação, rótulos das especificações
+  types.ts                   Tipo Product
+__tests__/                   Testes da API, do filtro e do ProductCard
+data/products.json           Dados mock fornecidos
 ```
+
+Cada camada tem uma responsabilidade: a **página** decide o que mostrar, o **hook** cuida do estado da requisição, o **cliente da API** cuida da comunicação e dos erros, e os **componentes** só desenham. Isso deixa as páginas curtas e facilita trocar a fonte de dados no futuro.
 
 ---
 
-## Decisões Técnicas
+## Decisões técnicas
 
-_Explique aqui as principais escolhas que você fez:_
+- **Fetch no cliente (`useEffect` dentro de hooks).** O case pede loading state e consumo da API via `fetch` com `async/await`. Buscar no cliente deixa esses estados explícitos e visíveis. Em produção, eu avaliaria Server Components chamando a fonte de dados direto, com `loading.tsx` e `error.tsx`, para ganhar SEO e tempo de carregamento.
+- **Hook genérico `useFetch`.** Concentra loading, erro, "tentar novamente" e o cancelamento da requisição (`AbortController`) quando o usuário sai da página antes da resposta. As páginas não repetem essa lógica.
+- **Erros traduzidos em um só lugar (`lib/api.ts`).** O status HTTP vira uma mensagem para o usuário. Há timeout de 10 segundos para a tela não ficar carregando para sempre se a conexão cair. Para 404 e 400 não aparece "Tentar novamente", porque tentar de novo não resolve.
+- **Busca no cliente.** Com 10 produtos, filtrar no navegador é instantâneo. Com um catálogo grande, a busca iria para a API (`/api/products?q=&category=&page=`), com debounce no campo.
+- **Next.js 14.2.3 → 14.2.35.** O starter usava uma versão com vulnerabilidades corrigidas depois, então atualizei dentro da mesma versão principal, sem mudar nenhuma API.
 
-- **Estratégia de fetch:** Client-side (useEffect) ou Server Component?
-- **Gerenciamento de estado:** useState, useReducer, ou outra abordagem?
-- **Algo que faria diferente** com mais tempo?
+## Interpretações do enunciado
+
+- O `products.json` vem no formato `{ "products": [...] }`. Já o exemplo do enunciado faz `Response.json({ products })` com o arquivo inteiro, o que geraria `{ products: { products: [...] } }`. Por isso as rotas extraem `data.products` antes de responder, mantendo o formato de resposta pedido.
+- A rota de detalhe responde **400** para ids que não são números (ex.: `/api/products/abc`), além do **404** pedido, para diferenciar um endereço malformado de um produto que não existe.
+
+## Uso de IA
+
+Usei o Claude como par de programação:
+
+- **Planejamento:** a partir do enunciado, levantamos os requisitos, os critérios de avaliação e a estrutura de camadas antes de escrever o código.
+- **Código:** gerado em partes pequenas, cada uma revisada e testada antes do commit. Os commits seguem essa ordem: API, cliente e hooks, componentes, páginas, testes.
+- **Validação:** build de produção, lint, testes automatizados e capturas de tela de cada estado (listagem, detalhe, carregamento, erro, produto inexistente e celular).
+- **O que ficou comigo:** as decisões de arquitetura, a revisão de cada arquivo e a validação de que tudo funciona.
+
+## O que eu faria com mais tempo
+
+- Paginação e busca no servidor, com estado na URL (`?q=&category=&page=`) para permitir compartilhar um filtro.
+- React Query ou SWR para cache, nova tentativa automática e revalidação.
+- Testes de ponta a ponta com Playwright e testes dos estados de erro das páginas.
+- Página de erro global (`app/error.tsx`) e monitoramento de erros em produção (ex.: Sentry).
