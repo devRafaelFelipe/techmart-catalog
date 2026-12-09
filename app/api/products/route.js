@@ -1,18 +1,22 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// app/api/products/route.js — Endpoint: GET /api/products
+// GET /api/products
+// Retorna a lista completa de produtos do catálogo.
 //
-// TAREFA:
-//   Retornar a lista completa de produtos do arquivo data/products.json
-//
-// DICA: Importe o JSON diretamente com import (não use fs.readFileSync —
-//       isso pode causar erros no build da Vercel).
-//
-// Exemplo de resposta esperada:
-//   { "products": [ { id, name, price, ... }, ... ] }
-// ─────────────────────────────────────────────────────────────────────────────
+// O products.json fornecido já vem no formato { "products": [...] },
+// então extraímos o array antes de responder.
 
-import products from '@/data/products.json';
+import data from '@/data/products.json';
 
-export async function GET() {
-  // TODO: retorne os produtos como JSON
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+
+  // Permite simular uma falha da API para demonstrar o tratamento de erro
+  // no frontend: /api/products?simulateError=true
+  if (searchParams.get('simulateError') === 'true') {
+    return Response.json(
+      { error: 'Erro interno simulado no servidor' },
+      { status: 500 },
+    );
+  }
+
+  return Response.json({ products: data.products });
 }

@@ -1,21 +1,23 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// app/api/products/[id]/route.js — Endpoint: GET /api/products/:id
-//
-// TAREFA:
-//   1. Ler o parâmetro `id` de params
-//   2. Encontrar o produto correspondente em products.json
-//   3. Retornar o produto encontrado como JSON
-//   4. Retornar status 404 com mensagem de erro se o produto não existir
-//
-// Exemplo de resposta — produto encontrado (200):
-//   { "product": { id, name, price, ... } }
-//
-// Exemplo de resposta — não encontrado (404):
-//   { "error": "Produto não encontrado" }
-// ─────────────────────────────────────────────────────────────────────────────
+// GET /api/products/:id
+// Retorna um único produto pelo id.
+//   200 → { product }
+//   400 → { error } quando o id não é um número inteiro positivo
+//   404 → { error } quando o produto não existe
 
-import products from '@/data/products.json';
+import data from '@/data/products.json';
 
 export async function GET(request, { params }) {
-  // TODO: encontre o produto pelo params.id e retorne a resposta correta
+  const id = Number(params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return Response.json({ error: 'ID de produto inválido' }, { status: 400 });
+  }
+
+  const product = data.products.find((item) => item.id === id);
+
+  if (!product) {
+    return Response.json({ error: 'Produto não encontrado' }, { status: 404 });
+  }
+
+  return Response.json({ product });
 }
