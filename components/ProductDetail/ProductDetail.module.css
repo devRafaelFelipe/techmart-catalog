@@ -1,36 +1,140 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   components/ProductDetail.module.css — Estilos do detalhe do produto
-   TODO: Implemente os estilos do detalhe aqui.
-───────────────────────────────────────────────────────────────────────────── */
-
 .container {
-  /* TODO: layout principal do detalhe */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--skeleton);
+  align-self: start;
 }
 
 .image {
-  /* TODO: imagem do produto */
+  object-fit: cover;
 }
 
 .info {
-  /* TODO: bloco de informações */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.brand {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .name {
-  /* TODO: nome do produto */
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.rating {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.rating > span:first-child {
+  color: var(--star);
+}
+
+.ratingMax {
+  color: var(--muted);
 }
 
 .price {
-  /* TODO: preço em destaque */
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.stock {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stockIn {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.stockOut {
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .description {
-  /* TODO: texto de descrição */
+  margin-top: 0.4rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  max-width: 62ch;
+}
+
+.specsTitle {
+  margin-top: 1rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  color: var(--text);
 }
 
 .specs {
-  /* TODO: tabela / lista de especificações */
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .specRow {
-  /* TODO: linha individual de spec */
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.specRow:nth-child(odd) {
+  background: var(--row);
+}
+
+.specRow dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.specRow dd {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .name {
+    font-size: 1.45rem;
+  }
+
+  .price {
+    font-size: 1.6rem;
+  }
 }
