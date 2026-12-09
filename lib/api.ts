@@ -21,7 +21,7 @@ export class ApiError extends Error {
 export function friendlyMessage(status: number): string {
   if (status === 0) return 'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.';
   if (status === 400) return 'O endereço deste produto é inválido.';
-  if (status === 404) return 'Produto não encontrado. Ele pode ter sido removido do catálogo.';
+  if (status === 404) return 'Não encontramos nenhum produto neste endereço. Ele pode ter sido removido do catálogo.';
   if (status >= 500) return 'O servidor está com instabilidade no momento. Tente novamente em instantes.';
   return 'Algo deu errado ao carregar os dados. Tente novamente.';
 }

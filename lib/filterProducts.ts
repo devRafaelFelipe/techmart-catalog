@@ -1,4 +1,5 @@
 // Filtro puro (sem React) para a busca da listagem — fácil de testar.
+// A busca procura o termo no nome, na marca e na categoria.
 
 import type { Product } from './types';
 
@@ -19,7 +20,8 @@ export function filterProducts(products: Product[], search: string, category: st
     const matchesSearch =
       !term ||
       normalize(product.name).includes(term) ||
-      normalize(product.brand).includes(term);
+      normalize(product.brand).includes(term) ||
+      normalize(product.category).includes(term);
     return matchesCategory && matchesSearch;
   });
 }

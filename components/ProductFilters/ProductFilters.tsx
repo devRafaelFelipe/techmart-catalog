@@ -1,6 +1,6 @@
 'use client';
 
-// Busca por nome/marca e filtro por categoria, em tempo real.
+// Busca por nome, marca ou categoria e filtro por categoria, em tempo real.
 // Componente controlado: o estado fica na página, que filtra a lista.
 
 import styles from './ProductFilters.module.css';
@@ -31,7 +31,7 @@ export default function ProductFilters({
             id="product-search"
             type="search"
             className={styles.input}
-            placeholder="Nome ou marca do produto"
+            placeholder="Nome, marca ou categoria"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
           />
