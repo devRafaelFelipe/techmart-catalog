@@ -110,7 +110,7 @@ export default function HomePage() {
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>Catálogo de Produtos</h1>
-        <p className={styles.subtitle}>Produtos disponíveis no estoque da TechMart.</p>
+        <p className={styles.subtitle}>Catálogo completo do estoque da TechMart.</p>
       </header>
 
       {/* useSearchParams exige um limite de Suspense no App Router */}
