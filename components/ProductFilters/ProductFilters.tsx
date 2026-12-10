@@ -1,39 +1,41 @@
 'use client';
 
-// Busca por nome, marca ou categoria e filtro por categoria, em tempo real.
-// Componente controlado: o estado fica na página, que filtra a lista.
+// Painel de busca, filtros e ordenação da listagem.
+// Componente controlado: recebe o estado da página e avisa cada mudança por onChange.
 
+import type { ProductFiltersState, SortOption } from '@/lib/filterProducts';
+import { SORT_OPTIONS } from '@/lib/filterProducts';
 import styles from './ProductFilters.module.css';
 
 interface ProductFiltersProps {
-  search: string;
-  onSearchChange: (value: string) => void;
-  category: string;
-  onCategoryChange: (value: string) => void;
+  filters: ProductFiltersState;
+  onChange: (changes: Partial<ProductFiltersState>) => void;
+  onClear: () => void;
+  showClear: boolean;
   categories: string[];
   resultCount: number;
 }
 
 export default function ProductFilters({
-  search,
-  onSearchChange,
-  category,
-  onCategoryChange,
+  filters,
+  onChange,
+  onClear,
+  showClear,
   categories,
   resultCount,
 }: ProductFiltersProps) {
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.controls}>
-        <label className={styles.field}>
+    <section className={styles.panel} aria-label="Busca e filtros">
+      <div className={styles.row}>
+        <label className={`${styles.field} ${styles.search}`}>
           <span className={styles.label}>Buscar</span>
           <input
             id="product-search"
             type="search"
             className={styles.input}
             placeholder="Nome, marca ou categoria"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
+            value={filters.search}
+            onChange={(e) => onChange({ search: e.target.value })}
           />
         </label>
 
@@ -42,8 +44,8 @@ export default function ProductFilters({
           <select
             id="product-category"
             className={styles.input}
-            value={category}
-            onChange={(e) => onCategoryChange(e.target.value)}
+            value={filters.category}
+            onChange={(e) => onChange({ category: e.target.value })}
           >
             <option value="">Todas</option>
             {categories.map((item) => (
@@ -53,11 +55,73 @@ export default function ProductFilters({
             ))}
           </select>
         </label>
+
+        <label className={styles.field}>
+          <span className={styles.label}>Ordenar por</span>
+          <select
+            id="product-sort"
+            className={styles.input}
+            value={filters.sort}
+            onChange={(e) => onChange({ sort: e.target.value as SortOption })}
+          >
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <p className={styles.count} aria-live="polite">
-        {resultCount === 1 ? '1 produto' : `${resultCount} produtos`}
-      </p>
-    </div>
+      <div className={styles.row}>
+        <fieldset className={styles.price}>
+          <legend className={styles.label}>Preço (R$)</legend>
+          <div className={styles.priceInputs}>
+            <input
+              id="price-min"
+              type="text"
+              inputMode="decimal"
+              className={styles.input}
+              placeholder="Mínimo"
+              aria-label="Preço mínimo"
+              value={filters.minPrice}
+              onChange={(e) => onChange({ minPrice: e.target.value })}
+            />
+            <span aria-hidden="true">–</span>
+            <input
+              id="price-max"
+              type="text"
+              inputMode="decimal"
+              className={styles.input}
+              placeholder="Máximo"
+              aria-label="Preço máximo"
+              value={filters.maxPrice}
+              onChange={(e) => onChange({ maxPrice: e.target.value })}
+            />
+          </div>
+        </fieldset>
+
+        <label className={styles.toggle}>
+          <input
+            id="only-available"
+            type="checkbox"
+            checked={filters.onlyAvailable}
+            onChange={(e) => onChange({ onlyAvailable: e.target.checked })}
+          />
+          <span>Só disponíveis</span>
+        </label>
+
+        <div className={styles.summary}>
+          <p className={styles.count} aria-live="polite">
+            {resultCount === 1 ? '1 produto' : `${resultCount} produtos`}
+          </p>
+          {showClear && (
+            <button type="button" className={styles.clear} onClick={onClear}>
+              Limpar filtros
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
