@@ -15,12 +15,16 @@
 
 | Método | URL | Resposta |
 |---|---|---|
-| GET | `/api/products` | `200 { products: [...] }` |
+| GET | `/api/products` | `200 { products: [...] }` · aceita `?category=` e `?exclude=<id>` |
 | GET | `/api/products/:id` | `200 { product }` · `404 { error }` se não existir · `400 { error }` se o id for inválido |
 
 - **Loading:** skeleton com o mesmo formato dos cards e do detalhe, para a tela não "pular" quando os dados chegam.
 - **Erros:** mensagem amigável para cada caso (servidor fora, sem conexão, produto inexistente), com botão **Tentar novamente** quando faz sentido.
-- **Busca e filtro em tempo real** por nome, marca ou categoria, sem diferenciar maiúsculas nem acentos.
+- **Busca em tempo real** por nome, marca ou categoria, sem diferenciar maiúsculas nem acentos.
+- **Filtros:** categoria, faixa de preço (aceita `3.000` ou `1.500,50`) e **só disponíveis**.
+- **Ordenação:** relevância, menor preço, maior preço, melhor avaliação e nome.
+- **Filtros na URL** (`/?q=mouse&category=Periféricos&sort=price-asc`): o link pode ser compartilhado, a página pode ser recarregada e o **Voltar ao catálogo** do detalhe devolve a mesma lista filtrada.
+- **Produtos relacionados** no detalhe: até 4 itens da mesma categoria, buscados na API com `?category=&exclude=`.
 - **Responsivo:** grade que se adapta do celular ao desktop.
 
 ### Como testar os estados de erro
@@ -89,7 +93,8 @@ app/
 components/
   ProductCard/               Card da listagem
   ProductDetail/             Detalhe completo e especificações
-  ProductFilters/            Busca e filtro por categoria
+  ProductFilters/            Busca, filtros e ordenação
+  RelatedProducts/           Produtos da mesma categoria no detalhe
   Skeleton/                  Placeholders de carregamento
   StatusMessage/             Mensagens de erro e de lista vazia
 hooks/
@@ -97,7 +102,8 @@ hooks/
   useProducts.ts             useProducts() e useProduct(id)
 lib/
   api.ts                     Cliente da API: fetch, timeout e mensagens amigáveis
-  filterProducts.ts          Regra de busca (função pura, testada)
+  filterProducts.ts          Busca, filtros, ordenação e conversão filtros ⇄ URL (funções puras, testadas)
+  catalogQuery.ts            Lembra os filtros da listagem para o "Voltar ao catálogo"
   format.ts                  Preço em R$, avaliação, rótulos das especificações
   types.ts                   Tipo Product
 __tests__/                   Testes da API, do filtro e do ProductCard
@@ -113,7 +119,9 @@ Cada camada tem uma responsabilidade: a **página** decide o que mostrar, o **ho
 - **Fetch no cliente (`useEffect` dentro de hooks).** O case pede loading state e consumo da API via `fetch` com `async/await`. Buscar no cliente deixa esses estados explícitos e visíveis. Em produção, eu avaliaria Server Components chamando a fonte de dados direto, com `loading.tsx` e `error.tsx`, para ganhar SEO e tempo de carregamento.
 - **Hook genérico `useFetch`.** Concentra loading, erro, "tentar novamente" e o cancelamento da requisição (`AbortController`) quando o usuário sai da página antes da resposta. As páginas não repetem essa lógica.
 - **Erros traduzidos em um só lugar (`lib/api.ts`).** O status HTTP vira uma mensagem para o usuário. Há timeout de 10 segundos para a tela não ficar carregando para sempre se a conexão cair. Para 404 e 400 não aparece "Tentar novamente", porque tentar de novo não resolve.
-- **Busca no cliente.** Com 10 produtos, filtrar no navegador é instantâneo. Com um catálogo grande, a busca iria para a API (`/api/products?q=&category=&page=`), com debounce no campo.
+- **Busca e filtros no cliente, estado na URL.** Com 10 produtos, filtrar no navegador é instantâneo. Os filtros ficam na URL (com `router.replace`, sem poluir o histórico), o que já prepara a migração para busca no servidor: num catálogo grande, os mesmos parâmetros iriam para a API (`/api/products?q=&category=&page=`), com debounce no campo.
+- **Regras de filtro como funções puras.** `filterProducts`, `sortProducts` e a conversão filtros ⇄ URL não dependem do React: são testadas isoladamente e poderiam rodar no servidor sem mudança.
+- **Relacionados como bloco secundário.** Se a busca dos relacionados falhar, o bloco simplesmente não aparece, para não esconder o produto principal atrás de uma mensagem de erro.
 - **Next.js 14.2.3 → 14.2.35.** O starter usava uma versão com vulnerabilidades corrigidas depois, então atualizei dentro da mesma versão principal, sem mudar nenhuma API.
 
 ## Interpretações do enunciado
@@ -132,7 +140,7 @@ Usei o Claude como par de programação:
 
 ## O que eu faria com mais tempo
 
-- Paginação e busca no servidor, com estado na URL (`?q=&category=&page=`) para permitir compartilhar um filtro.
+- Paginação e busca no servidor, reaproveitando os parâmetros que a URL já usa.
 - React Query ou SWR para cache, nova tentativa automática e revalidação.
 - Testes de ponta a ponta com Playwright e testes dos estados de erro das páginas.
 - Página de erro global (`app/error.tsx`) e monitoramento de erros em produção (ex.: Sentry).
