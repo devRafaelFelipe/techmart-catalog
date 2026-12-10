@@ -15,6 +15,13 @@ describe('API de produtos', () => {
     expect(body.products).toHaveLength(10);
   });
 
+  it('GET /api/products?category= filtra pela categoria e exclui um id', async () => {
+    const res = await getAll(req('/api/products?category=Perif%C3%A9ricos&exclude=7'));
+    const { products } = await res.json();
+    expect(products.length).toBeGreaterThan(0);
+    expect(products.every((p) => p.category === 'Periféricos' && p.id !== 7)).toBe(true);
+  });
+
   it('GET /api/products?simulateError=true retorna 500', async () => {
     const res = await getAll(req('/api/products?simulateError=true'));
     expect(res.status).toBe(500);
