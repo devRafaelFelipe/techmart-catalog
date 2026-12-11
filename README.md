@@ -2,8 +2,8 @@
 
 > Catálogo de produtos em Next.js 14 (App Router) com API REST própria, desenvolvido para o processo seletivo de Analista de Sistemas Pleno.
 
-🔗 **Deploy:** _adicione aqui o link da Vercel_
-📁 **Repositório:** _adicione aqui o link do GitHub_
+🔗 **Deploy:** https://techmart-catalog.vercel.app
+📁 **Repositório:** https://github.com/devRafaelFelipe/techmart-catalog
 
 ---
 
