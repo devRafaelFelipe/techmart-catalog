@@ -136,10 +136,3 @@ Usei IA (Claude) no desenvolvimento como ferramenta de produtividade, do mesmo j
 **Minha base técnica.** Os fundamentos por trás da aplicação, como lógica de programação, JavaScript, consumo de API REST com `async/await`, tratamento de erros HTTP e versionamento com Git, vêm da minha formação técnica em desenvolvimento de sistemas e da experiência profissional. É essa base que me permite revisar o que a IA gera, perceber quando algo está errado e explicar cada decisão.
 
 **Dados e privacidade.** Só os dados fictícios do próprio desafio passaram pela IA, como o enunciado recomenda para respeitar a LGPD.
-
-## O que eu faria com mais tempo
-
-- Paginação e busca no servidor, reaproveitando os parâmetros que a URL já usa.
-- React Query ou SWR para cache, nova tentativa automática e revalidação.
-- Testes de ponta a ponta com Playwright e testes dos estados de erro das páginas.
-- Página de erro global (`app/error.tsx`) e monitoramento de erros em produção (ex.: Sentry).
