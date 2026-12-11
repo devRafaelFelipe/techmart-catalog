@@ -131,12 +131,26 @@ Cada camada tem uma responsabilidade: a **página** decide o que mostrar, o **ho
 
 ## Uso de IA
 
-Usei o Claude como par de programação:
+Usei IA (Claude) no desenvolvimento como ferramenta de produtividade, do mesmo jeito que uso no dia a dia de trabalho: para escrever código mais rápido, não para substituir o entendimento do que está sendo construído.
 
-- **Planejamento:** a partir do enunciado, levantamos os requisitos, os critérios de avaliação e a estrutura de camadas antes de escrever o código.
-- **Código:** gerado em partes pequenas, cada uma revisada e testada antes do commit. Os commits seguem essa ordem: API, cliente e hooks, componentes, páginas, testes.
-- **Validação:** build de produção, lint, testes automatizados e capturas de tela de cada estado (listagem, detalhe, carregamento, erro, produto inexistente e celular).
-- **O que ficou comigo:** as decisões de arquitetura, a revisão de cada arquivo e a validação de que tudo funciona.
+**Minha base técnica.** Os fundamentos por trás da aplicação, como lógica de programação, JavaScript, consumo de API REST com `async/await`, tratamento de erros HTTP e versionamento com Git, vêm da minha formação técnica em desenvolvimento de sistemas e da experiência profissional. É essa base que me permite revisar o que a IA gera, perceber quando algo está errado e explicar cada decisão.
+
+**Como dividi o trabalho:**
+
+| Ficou comigo | A IA acelerou |
+|---|---|
+| Ler o enunciado e os critérios de avaliação | Gerar o código em etapas pequenas, a partir das decisões tomadas |
+| Decidir o escopo: quais diferenciais e melhorias entrar e quais deixar de fora | Sugerir alternativas de estrutura e de tratamento de erro |
+| Revisar cada etapa e testar no navegador | Escrever os testes automatizados |
+| Padronizar commits, publicar na Vercel e validar o deploy | Revisar o texto deste README |
+
+**Problemas encontrados na revisão e corrigidos:**
+
+- O exemplo do enunciado retornaria `{ products: { products } }`, porque o JSON já vem com a chave `products`. As rotas foram ajustadas e a interpretação está documentada acima.
+- O filtro de preço lia `3.000` como 3 reais, e não como três mil. Foi corrigido para aceitar o formato brasileiro, com teste cobrindo o caso.
+- O subtítulo da listagem falava em "produtos disponíveis", mas a lista também mostra indisponíveis. O texto foi ajustado.
+
+**Dados e privacidade.** Só os dados fictícios do próprio desafio passaram pela IA, como o enunciado recomenda para respeitar a LGPD.
 
 ## O que eu faria com mais tempo
 
