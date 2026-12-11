@@ -133,7 +133,7 @@ Cada camada tem uma responsabilidade: a **página** decide o que mostrar, o **ho
 
 Usei IA (Claude) no desenvolvimento como ferramenta de produtividade, do mesmo jeito que uso no dia a dia de trabalho: para escrever código mais rápido, não para substituir o entendimento do que está sendo construído.
 
-**Minha base técnica e o que foi novo.** Eu já trabalhava com lógica de programação, HTML, CSS e JavaScript, consumo e documentação de APIs REST, Python e Git, da minha formação técnica em desenvolvimento de sistemas e da experiência profissional. **React e Next.js foram novos para mim neste desafio.** Usei a IA também como apoio de aprendizado: para cada parte gerada, busquei entender o conceito por trás, como componentes, hooks (`useState`, `useEffect`), rotas do App Router e Route Handlers. É essa base que me permitiu revisar o código, perceber o que estava errado e explicar as decisões.
+**Minha base técnica e o que foi novo.** Eu já trabalhava com lógica de programação, HTML, CSS e JavaScript, consumo e documentação de APIs REST, Python e Git, da minha formação técnica em desenvolvimento de sistemas e da experiência profissional. **Com React eu só tinha tido contato pontual, numa documentação feita em Gatsby; Next.js e o desenvolvimento de uma aplicação React completa foram novos para mim neste desafio.** Usei a IA também como apoio de aprendizado: para cada parte gerada, busquei entender o conceito por trás, como componentes, hooks (`useState`, `useEffect`), rotas do App Router e Route Handlers. É essa base que me permitiu revisar o código, perceber o que estava errado e explicar as decisões.
 
 **Como dividi o trabalho:**
 
