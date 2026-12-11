@@ -131,27 +131,12 @@ Cada camada tem uma responsabilidade: a **página** decide o que mostrar, o **ho
 
 ## Uso de IA
 
-Usei IA (Claude) no desenvolvimento como ferramenta de produtividade, do mesmo jeito que uso no dia a dia de trabalho: para escrever código mais rápido, não para substituir o entendimento do que está sendo construído.
+Usei o Claude como par de programação:
 
-**Minha base técnica e o que foi novo.** Eu já trabalhava com lógica de programação, HTML, CSS e JavaScript, consumo e documentação de APIs REST, Python e Git, da minha formação técnica em desenvolvimento de sistemas e da experiência profissional. **Com React eu só tinha tido contato pontual, numa documentação feita em Gatsby; Next.js e o desenvolvimento de uma aplicação React completa foram novos para mim neste desafio.** Usei a IA também como apoio de aprendizado: para cada parte gerada, busquei entender o conceito por trás, como componentes, hooks (`useState`, `useEffect`), rotas do App Router e Route Handlers. É essa base que me permitiu revisar o código, perceber o que estava errado e explicar as decisões.
-
-**Como dividi o trabalho:**
-
-| Ficou comigo | A IA acelerou |
-|---|---|
-| Ler o enunciado e os critérios de avaliação | Gerar o código em etapas pequenas, a partir das decisões tomadas |
-| Estudar os conceitos de React e Next.js usados no projeto | Explicar esses conceitos durante o desenvolvimento |
-| Decidir o escopo: quais diferenciais e melhorias entrar e quais deixar de fora | Sugerir alternativas de estrutura e de tratamento de erro |
-| Revisar cada etapa e testar no navegador | Escrever os testes automatizados |
-| Padronizar commits, publicar na Vercel e validar o deploy | Revisar o texto deste README |
-
-**Problemas encontrados na revisão e corrigidos:**
-
-- O exemplo do enunciado retornaria `{ products: { products } }`, porque o JSON já vem com a chave `products`. As rotas foram ajustadas e a interpretação está documentada acima.
-- O filtro de preço lia `3.000` como 3 reais, e não como três mil. Foi corrigido para aceitar o formato brasileiro, com teste cobrindo o caso.
-- O subtítulo da listagem falava em "produtos disponíveis", mas a lista também mostra indisponíveis. O texto foi ajustado.
-
-**Dados e privacidade.** Só os dados fictícios do próprio desafio passaram pela IA, como o enunciado recomenda para respeitar a LGPD.
+- **Planejamento:** a partir do enunciado, levantamos os requisitos, os critérios de avaliação e a estrutura de camadas antes de escrever o código.
+- **Código:** gerado em partes pequenas, cada uma revisada e testada antes do commit. Os commits seguem essa ordem: API, cliente e hooks, componentes, páginas, testes.
+- **Validação:** build de produção, lint, testes automatizados e capturas de tela de cada estado (listagem, detalhe, carregamento, erro, produto inexistente e celular).
+- **O que ficou comigo:** as decisões de arquitetura, a revisão de cada arquivo e a validação de que tudo funciona.
 
 ## O que eu faria com mais tempo
 
